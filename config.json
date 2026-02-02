@@ -1,0 +1,95 @@
+{
+  "display": {
+    "type": "virtual",
+    "width": 20,
+    "height": 4
+  },
+  "redis": {
+    "address": "localhost:6379",
+    "config_key": "kurokku:config",
+    "config_channel": "kurokku:config:updates",
+    "alert_prefix": "kurokku:alert:"
+  },
+  "screens": [
+    {
+      "id": "clock",
+      "duration_ms": 5000,
+      "widgets": [
+        {
+          "type": "static_text",
+          "row": 0,
+          "col": 0,
+          "width": 6,
+          "config": { "text": "Local" }
+        },
+        {
+          "type": "clock",
+          "row": 0,
+          "col": 6,
+          "width": 14,
+          "config": {
+            "format": "15:04:05",
+            "timezone": "Local"
+          }
+        },
+        {
+          "type": "static_text",
+          "row": 1,
+          "col": 0,
+          "width": 6,
+          "config": { "text": "UTC" }
+        },
+        {
+          "type": "clock",
+          "row": 1,
+          "col": 6,
+          "width": 14,
+          "config": {
+            "format": "15:04:05",
+            "timezone": "UTC"
+          }
+        },
+        {
+          "type": "clock",
+          "row": 2,
+          "col": 0,
+          "width": 20,
+          "config": {
+            "format": "Mon Jan 2, 2006",
+            "center": true
+          }
+        },
+        {
+          "type": "static_text",
+          "row": 3,
+          "col": 0,
+          "width": 20,
+          "config": {
+            "text": "LCD-Kurokku",
+            "center": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "alerts",
+      "duration_ms": 10000,
+      "condition": {
+        "type": "has_alerts"
+      },
+      "widgets": [
+        {
+          "type": "alert",
+          "row": 0,
+          "col": 0,
+          "width": 20,
+          "height": 4,
+          "config": {
+            "show_header": true,
+            "header_text": "** ALERT **"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "display": {
+    "type": "virtual",
+    "width": 20,
+    "height": 4,
+    "i2c": {
+      "bus": 1,
+      "address": "0x27"
+    }
+  },
+  "redis": {
+    "address": "localhost:6379",
+    "config_key": "kurokku:config",
+    "config_channel": "kurokku:config:updates"
+  },
+  "screens": [
+    {
+      "id": "main_clock",
+      "duration_ms": 5000,
+      "widgets": [
+        {
+          "type": "clock",
+          "row": 0,
+          "col": 0,
+          "width": 20,
+          "height": 1,
+          "config": {
+            "format": "15:04:05",
+            "timezone": "Local",
+            "center": true
+          }
+        },
+        {
+          "type": "clock",
+          "row": 1,
+          "col": 0,
+          "width": 20,
+          "height": 1,
+          "config": {
+            "format": "Mon Jan 2, 2006",
+            "timezone": "Local",
+            "center": true
+          }
+        },
+        {
+          "type": "static_text",
+          "row": 3,
+          "col": 0,
+          "width": 20,
+          "height": 1,
+          "config": {
+            "text": "LCD-Kurokku",
+            "center": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "world_clocks",
+      "duration_ms": 5000,
+      "widgets": [
+        {
+          "type": "static_text",
+          "row": 0,
+          "col": 0,
+          "width": 10,
+          "config": {
+            "text": "NYC:"
+          }
+        },
+        {
+          "type": "clock",
+          "row": 0,
+          "col": 5,
+          "width": 15,
+          "config": {
+            "format": "15:04:05",
+            "timezone": "America/New_York"
+          }
+        },
+        {
+          "type": "static_text",
+          "row": 1,
+          "col": 0,
+          "width": 10,
+          "config": {
+            "text": "LON:"
+          }
+        },
+        {
+          "type": "clock",
+          "row": 1,
+          "col": 5,
+          "width": 15,
+          "config": {
+            "format": "15:04:05",
+            "timezone": "Europe/London"
+          }
+        },
+        {
+          "type": "static_text",
+          "row": 2,
+          "col": 0,
+          "width": 10,
+          "config": {
+            "text": "TYO:"
+          }
+        },
+        {
+          "type": "clock",
+          "row": 2,
+          "col": 5,
+          "width": 15,
+          "config": {
+            "format": "15:04:05",
+            "timezone": "Asia/Tokyo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weather_alert",
+      "duration_ms": 10000,
+      "condition": {
+        "type": "redis_key_exists",
+        "key": "weather:alert:active"
+      },
+      "widgets": [
+        {
+          "type": "static_text",
+          "row": 0,
+          "col": 0,
+          "width": 20,
+          "config": {
+            "text": "** WEATHER ALERT **",
+            "center": true
+          }
+        },
+        {
+          "type": "redis_text",
+          "row": 1,
+          "col": 0,
+          "width": 20,
+          "height": 3,
+          "config": {
+            "key": "weather:alert:message",
+            "default": "No alert data"
+          }
+        }
+      ]
+    }
+  ]
+}
