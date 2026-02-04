@@ -7,7 +7,8 @@
       "Bash(go build:*)",
       "Bash(GOOS=linux GOARCH=arm GOARM=7 go build:*)",
       "Bash(go test:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(go get:*)"
     ]
   }
 }

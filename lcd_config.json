@@ -1,98 +1,149 @@
-{
-  "display": {
-    "type": "lcd",
-    "width": 20,
-    "height": 4,
-    "i2c": {
-        "bus": 1,
-        "address": "0x23"
-    }
-  },
-  "redis": {
-    "address": "localhost:6379",
-    "config_key": "kurokku:config",
-    "config_channel": "kurokku:config:updates"
-  },
-  "screens": [
-    {
-      "id": "weather_alert",
-      "duration_ms": 10000,
-      "condition": {
-        "type": "has_alerts"
-      },
-      "widgets": [
-        {
-          "type": "alert",
-          "row": 0,
-          "col": 0,
-          "width": 20,
-          "height": 4,
-          "config": {
-            "show_header": true,
-            "header_text": "** ALERT **"
-          }
-        }
-      ]
+  {
+    "display": {
+      "type": "lcd",
+      "width": 16,
+      "height": 2,
+      "i2c": {
+          "bus": 1,
+          "address": "0x27"
+      }
     },
-    {
-      "id": "clock",
-      "duration_ms": 5000,
-      "widgets": [
-        {
-          "type": "static_text",
-          "row": 0,
-          "col": 0,
-          "width": 6,
-          "config": { "text": "Local" }
+    "redis": {
+      "address": "localhost:6379",
+      "config_key": "kurokku:config",
+      "config_channel": "kurokku:config:updates"
+    },
+    "screens": [
+      {
+        "id": "weather_alert",
+        "duration_ms": 10000,
+        "condition": {
+          "type": "has_alerts"
         },
-        {
-          "type": "clock",
-          "row": 0,
-          "col": 6,
-          "width": 14,
-          "config": {
-            "format": "15:04:05",
-            "timezone": "Local"
+        "widgets": [
+          {
+            "type": "alert",
+            "row": 0,
+            "col": 0,
+            "width": 16,
+            "height": 2,
+            "config": {
+              "show_header": false,
+              "header_text": "** ALERT **"
+            }
           }
-        },
-        {
-          "type": "static_text",
-          "row": 1,
-          "col": 0,
-          "width": 6,
-          "config": { "text": "UTC" }
-        },
-        {
-          "type": "clock",
-          "row": 1,
-          "col": 6,
-          "width": 14,
-          "config": {
-            "format": "15:04:05",
-            "timezone": "UTC"
+        ]
+      },
+      {
+        "id": "clock",
+        "duration_ms": 5000,
+        "widgets": [
+          {
+            "type": "static_text",
+            "row": 0,
+            "col": 0,
+            "width": 6,
+            "config": { "text": "Local" }
+          },
+          {
+            "type": "clock",
+            "row": 0,
+            "col": 6,
+            "width": 10,
+            "config": {
+              "format": "15:04:05",
+              "timezone": "Local"
+            }
+          },
+          {
+            "type": "static_text",
+            "row": 1,
+            "col": 0,
+            "width": 6,
+            "config": { "text": "UTC" }
+          },
+          {
+            "type": "clock",
+            "row": 1,
+            "col": 6,
+            "width": 10,
+            "config": {
+              "format": "15:04:05",
+              "timezone": "UTC"
+            }
           }
-        },
-        {
-          "type": "clock",
-          "row": 2,
-          "col": 0,
-          "width": 20,
-          "config": {
-            "format": "Mon Jan 2, 2006",
-            "center": true
+        ]
+      },
+      {
+        "id": "screensaver",
+        "duration_ms": 10000,
+	"cron": "*/15 * * * *",
+        "widgets": [
+          {
+            "type": "animation",
+            "row": 0,
+            "col": 0,
+            "width": 16,
+            "height": 2,
+            "config": {
+              "animation": "rain",
+              "speed_ms": 50
+            }
           }
-        },
-        {
-          "type": "static_text",
-          "row": 3,
-          "col": 0,
-          "width": 20,
-          "config": {
-            "text": "LCD-Kurokku",
-            "center": true
+        ]
+      },
+  {
+    "id": "temperature",
+    "duration_ms": 5000,
+    "widgets": [
+      {
+        "type": "icon",
+        "row": 0, "col": 0, "width": 1, "height": 1,
+        "config": { "icon": "thermometer" }
+      },
+      {
+        "type": "redis_text",
+        "row": 0, "col": 2, "width": 6,
+        "config": { "key": "sensor:temperature" }
+      },
+      {
+        "type": "icon",
+        "row": 0, "col": 8, "width": 1, "height": 1,
+        "config": { "icon": "droplet" }
+      },
+      {
+        "type": "redis_text",
+        "row": 0, "col": 10, "width": 5,
+        "config": { "key": "sensor:humidity" }
+      }
+    ]
+  },
+      {
+        "id": "overview",
+        "duration_ms": 10000,
+        "widgets": [
+          {
+            "type": "system_stat",
+            "row": 0, "col": 0, "width": 8,
+            "config": { "stat": "cpu" }
+          },
+          {
+            "type": "bar",
+            "row": 0, "col": 8, "width": 8,
+            "config": { "source": "system_cpu", "style": "blocks" }
+          },
+          {
+            "type": "system_stat",
+            "row": 1, "col": 0, "width": 8,
+            "config": { "stat": "memory" }
+          },
+          {
+            "type": "bar",
+            "row": 1, "col": 8, "width": 8,
+            "config": { "source": "system_memory", "style": "blocks" }
           }
-        }
-      ]
-    }
-  ]
-}
+        ]
+      }
+    ]
+  }
+

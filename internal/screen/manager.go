@@ -22,6 +22,7 @@ type Manager struct {
 	conditionFactory *ConditionFactory
 	redis            *redisclient.Client
 	buffer           *display.Buffer
+	lastScreenID     string // Track screen changes for custom char uploads
 
 	mu            sync.RWMutex
 	stopChan      chan struct{}
@@ -86,6 +87,7 @@ func (m *Manager) LoadConfig(cfg *config.Config) error {
 
 	m.screens = screens
 	m.currentIndex = 0
+	m.lastScreenID = "" // Reset to force custom char upload on first render
 
 	log.Printf("Loaded %d screens", len(screens))
 	return nil
@@ -186,8 +188,21 @@ func (m *Manager) runCurrentScreen(ctx context.Context) {
 
 // renderScreen renders a screen to the display
 func (m *Manager) renderScreen(ctx context.Context, screen *Screen) {
-	// Upload custom characters if the display supports it
-	m.uploadCustomChars(screen)
+	// Check if screen changed - need to clear display before uploading new custom chars
+	screenChanged := m.lastScreenID != screen.ID()
+	if screenChanged {
+		// Clear display first to avoid showing garbage when custom chars change
+		if err := m.display.Clear(); err != nil {
+			log.Printf("Display clear error: %v", err)
+		}
+		if err := m.display.Refresh(); err != nil {
+			log.Printf("Display refresh error: %v", err)
+		}
+
+		// Upload custom characters for the new screen
+		m.uploadCustomChars(screen)
+		m.lastScreenID = screen.ID()
+	}
 
 	m.buffer.Clear()
 	if err := screen.Render(ctx, m.buffer); err != nil {

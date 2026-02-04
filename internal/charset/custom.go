@@ -101,6 +101,29 @@ var (
 		0b00000,
 		0b00000,
 	}
+
+	// BarEmpty - lines at top and bottom for bar graph empty spaces
+	BarEmpty = CustomChar{
+		0b11111,
+		0b10001,
+		0b10001,
+		0b10001,
+		0b10001,
+		0b10001,
+		0b10001,
+		0b11111,
+	}
+
+	BarHalf = CustomChar{
+		0b11111,
+		0b11101,
+		0b11101,
+		0b11101,
+		0b11101,
+		0b11101,
+		0b11101,
+		0b11111,
+	}
 )
 
 // IconSet maps icon names to custom characters
@@ -116,6 +139,7 @@ var IconSet = map[string]CustomChar{
 	"check":       Check,
 	"cross":       Cross,
 	"x":           Cross,
+	"bar_empty":   BarEmpty,
 }
 
 // GetIcon returns a custom character by name

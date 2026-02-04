@@ -34,6 +34,8 @@ func NewRegistry(redis *redisclient.Client) *Registry {
 	r.Register("alert", NewAlertWidget)
 	r.Register("animation", NewAnimationWidget)
 	r.Register("icon", NewIconWidget)
+	r.Register("system_stat", NewSystemStatWidget)
+	r.Register("bar", NewBarWidget)
 
 	return r
 }
